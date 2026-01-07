@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 const NewConversationModal = () => {
   return (
     <View>
-      <Text>NewConversationModal</Text>
+      <Text>NewConversati onModal</Text>
     </View>
   );
 };
