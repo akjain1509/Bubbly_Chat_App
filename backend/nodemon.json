@@ -1,0 +1,7 @@
+{
+    "watch": [
+        "."
+    ],
+    "ext": "ts",
+    "exec": "tsx index.ts"
+}
