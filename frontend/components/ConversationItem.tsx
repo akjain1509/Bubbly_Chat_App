@@ -1,14 +1,21 @@
-import { spacingX, spacingY } from "@/constants/theme";
+import { colors, spacingX, spacingY } from "@/constants/theme";
 import moment from "moment";
 import React from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import Avatar from "./Avatar";
 import Typo from "./Typo";
 
-const ConversationItem = ({ item, divider, router }: any) => {
+const ConversationItem = ({ item, showDivider, router }: any) => {
   const openConversation = () => {};
   const lastMessage: any = item?.lastMessage;
   const isDirect = item?.type === "direct";
+
+  const getLastMessageContent = () => {
+    if (!lastMessage) return "Say Hi 👋";
+
+    return lastMessage?.attachment ? "Image" : lastMessage?.content;
+  };
+
   const getLastMessageDate = () => {
     if (!lastMessage?.createdAt) return null;
 
@@ -41,8 +48,17 @@ const ConversationItem = ({ item, divider, router }: any) => {
             </Typo>
             {item?.lastMessage && <Typo size={15}>{getLastMessageDate()}</Typo>}
           </View>
+          <Typo
+            size={15}
+            color={colors.neutral600}
+            textProps={{ numberOfLines: 1 }}
+          >
+            {item?.lastMessage?.content}
+          </Typo>
         </View>
       </TouchableOpacity>
+
+      {showDivider && <View style={styles.divider} />}
     </View>
   );
 };
